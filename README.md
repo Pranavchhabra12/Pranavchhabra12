@@ -1,6 +1,6 @@
 # Hey 👋 I'm Pranav
 
-Aspiring **data analyst** from Agra, India. I'm a B.Com student (graduating 2027) who turns raw data into dashboards and decisions with **SQL, Python and Power BI**. I also build the data pipelines and small **AI tools** behind them, and I'm interested in **data analytics, generative AI and finance**. Previously a Data Analyst Intern at Regem Enterprises (May–Aug 2026).
+Aspiring **data analyst** from Agra, India. I'm a B.Com student (graduating 2027) who turns raw data into dashboards and decisions with **SQL, Python and Power BI**. I also build the data pipelines and small **AI tools** behind them, and I'm interested in **data analytics, generative AI and finance**.
 
 ## 📌 Pinned Projects
 
