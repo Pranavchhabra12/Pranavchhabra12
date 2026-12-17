@@ -43,7 +43,7 @@ Aspiring **data analyst** from Agra, India. I'm a B.Com student (graduating 2027
 
 <table>
   <tr>
-    <td><img alt="Pranav's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=Pranavchhabra12&show_icons=true&hide_border=true&include_all_commits=true" /></td>
+    <td><img alt="Pranav's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=Pranavchhabra12&show_icons=true&hide_border=true" /></td>
     <td><img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pranavchhabra12&layout=compact&hide_border=true&langs_count=8" /></td>
   </tr>
   <tr>
