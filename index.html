@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pranav Chhabra, data analyst</title>
 <meta name="description" content="Data analyst in Agra, India. SQL, Python and Power BI.">
 <meta property="og:title" content="Pranav Chhabra, data analyst"><meta property="og:description" content="SQL, Python and Power BI. See Stock Intelligence, a live research site for Indian companies."><meta property="og:type" content="website"><meta property="og:image" content="https://pranav-chhabra.vercel.app/share.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -91,8 +91,8 @@ main section:last-child{padding-bottom:130px;min-height:70svh}
 <script>
 {const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,ease=t=>(t=Math.min(1,Math.max(0,t)),t*t*(3-2*t));
 let store;try{store=localStorage}catch(e){}
-let dark=true;const TH=$('#theme');function theme(d){dark=d;root.dataset.theme=d?'dark':'light';TH.textContent=d?'Light':'Dark';TH.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');try{store.setItem('theme',root.dataset.theme)}catch(e){}}
-let saved;try{saved=store.getItem('theme')}catch(e){}const want=(location.search+location.pathname).match(/dark|light/);theme(want?want[0]==='dark':saved!=='light');TH.onclick=()=>theme(!dark);
+let dark=false;const TH=$('#theme');function theme(d){dark=d;root.dataset.theme=d?'dark':'light';TH.textContent=d?'Light':'Dark';TH.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');}
+let saved;try{saved=store.getItem('look')}catch(e){}const want=(location.search+location.pathname).match(/dark|light/);theme(want?want[0]==='dark':saved==='dark');TH.onclick=()=>{theme(!dark);try{store.setItem('look',root.dataset.theme)}catch(e){}};
 const COL=[{glass:'#2f6fff',disc:'#dbe9fb',up:'#2f68d4',dn:'#ffffff',soft:'#a9c7f5',ink:'#14295c',on:'#ffffff'},{glass:'#8fbaff',shade:'#0c1631',glow:'#4f8cff',disc:'#12224d',up:'#4a7fe8',dn:'#a9b8dc',soft:'#22386f',ink:'#eaf0ff',on:'#ffffff'}];
 // numbers count up, charts grow, once each
 const count=(e,s)=>{const m=s.match(/[\d.,]+/)[0],v=+m.replace(/,/g,''),t0=performance.now();(function f(n){const k=1-Math.pow(1-Math.min(1,Math.max(0,n-t0)/1100),3);e.textContent=s.replace(m,Math.round(v*k).toLocaleString('en-US'));if(k<1)requestAnimationFrame(f)})(t0)};
