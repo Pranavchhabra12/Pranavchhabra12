@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pranav Chhabra — Analyst Dashboard</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#eef3fb; --card:#ffffff; --ink:#14295c; --mut:#4a5d8c; --faint:#7f90bd;
+  --chip:#e9f1fd; --line:#d7e2f4; --c:#2f68d4; --c2:#b3cdf7; --cm:#2f68d4; --ck:#f0683c;
+  --good:#1f9d55; --glass:#ffffffd9; --edge:#ffffff; --shade:0 1px 2px #14295c14,0 8px 24px -16px #14295c40;
+  --r:16px;
+}
+[data-theme=dark]{
+  --page:#070e20; --card:#0e1a38; --ink:#eaf0ff; --mut:#a9b8dc; --faint:#6f82b4;
+  --chip:#13234a; --line:#23386e; --c:#6fa0ff; --c2:#2f4c8c; --cm:#5a93f2; --ck:#f0683c;
+  --good:#34d07f; --glass:#0e1a38cc; --edge:#ffffff1f; --shade:0 1px 2px #0006,0 10px 30px -18px #000;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 16px/1.5 Outfit,system-ui,Arial,sans-serif;
+  font-feature-settings:'tnum' 1;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.7;
+  background:radial-gradient(40% 30% at 15% 0%,var(--c2),transparent),radial-gradient(40% 30% at 100% 10%,#ffd9cc66,transparent)}
+[data-theme=dark] body::before{opacity:.35;background:radial-gradient(44% 34% at 12% 0%,#1b3d8a,transparent),radial-gradient(40% 30% at 100% 8%,#3a1d12,transparent)}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.15}
+a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 -1px 0 var(--line)}
+.top{display:flex;align-items:center;gap:16px;height:68px}
+.id{display:flex;align-items:center;gap:12px;min-width:0}
+.ava{width:44px;height:44px;border-radius:50%;flex:none;background:var(--chip) center/150% no-repeat;box-shadow:inset 0 0 0 1px var(--edge),var(--shade)}
+.id b{font-weight:700;font-size:17px;display:block;line-height:1.15}
+.id span{color:var(--mut);font-size:13px}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--good)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#theme{flex:none;width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;font-size:17px}
+#theme:hover{background:var(--chip)}
+
+/* slicer */
+.slicer{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:16px 0 4px}
+.slicer::-webkit-scrollbar{display:none}
+.slicer button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 14px Outfit,sans-serif;
+  padding:9px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.18s}
+.slicer button:hover{color:var(--ink);border-color:var(--c2)}
+.slicer button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.slicer .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}
+.slicer button[aria-selected=true] .dot{opacity:1}
+.crumb{color:var(--mut);font-size:13px;padding:8px 2px 0}
+
+/* kpi tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shade);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.kpi.hot::after{background:var(--ck)}
+.kpi .n{font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.05}
+.kpi .n small{font-size:16px;font-weight:600;color:var(--mut)}
+.kpi .l{color:var(--mut);font-size:13px;margin-top:4px}
+
+/* panels */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin:16px 0 48px}
+.panel{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shade)}
+.panel.half{grid-column:span 6}
+@media(max-width:800px){.panel.half{grid-column:span 12}}
+.panel h3{font-size:15px;margin-bottom:2px}
+.panel .sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.view{display:none}
+body[data-view=all] .v-all,body[data-view=stock] .v-stock,body[data-view=student] .v-student,body[data-view=capstone] .v-capstone{display:block}
+body[data-view=all] .kpi-all,body[data-view=stock] .kpi-stock,body[data-view=student] .kpi-student,body[data-view=capstone] .kpi-capstone{display:grid}
+.kpis.view{display:none}
+
+/* charts */
+svg{display:block;width:100%;height:auto;overflow:visible}
+.axis{fill:var(--faint);font:500 12px Outfit,sans-serif}
+.axis.b{fill:var(--ink);font-weight:600}
+.grid-l{stroke:var(--line);stroke-width:1}
+.val{fill:var(--ink);font:600 12px Outfit,sans-serif;text-anchor:middle}
+.bar{transition:opacity .15s}.bar:hover{opacity:.78}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;font-size:13px}
+.lg span{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.lg i{width:12px;height:12px;border-radius:4px}
+
+/* matrix */
+.mx{display:grid;gap:4px;font-size:13px}
+.mx .row{display:grid;grid-template-columns:132px repeat(3,1fr);align-items:center;gap:4px}
+.mx .h{color:var(--mut);font-weight:600;font-size:12px;text-align:center}
+.mx .t{color:var(--ink);font-weight:500}
+.mx .cell{height:30px;border-radius:7px;background:var(--chip);display:flex;align-items:center;justify-content:center}
+.mx .cell.on{background:var(--cm)}
+.mx .cell.on::after{content:"✓";color:#fff;font-weight:700;font-size:13px}
+
+/* timeline */
+.tl{position:relative}
+.tl .evt{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.tl .evt:first-child{border-top:0}
+.tl .when{color:var(--mut);font-size:12px;font-weight:600;padding-top:2px;white-space:nowrap}
+.tl .what{font-weight:500}
+.tl .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut);margin-left:8px;vertical-align:1px}
+
+/* story beats */
+.beats{display:grid;gap:10px}
+.beat{border-left:3px solid var(--line);padding:2px 0 2px 14px}
+.beat.ans{border-color:var(--c)}
+.beat .q{font-weight:600}
+.beat .a{color:var(--mut);font-size:14px;margin-top:2px}
+.phase{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.phase i{width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.qa{display:grid;gap:12px;margin-top:6px}
+.qa dt{font-weight:600;font-size:14px}.qa dd{color:var(--mut);font-size:14px;margin-top:2px}
+.shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.shots{grid-template-columns:1fr}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:10px;background:var(--c);color:#fff;font-weight:600;font-size:14px}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.cap{color:var(--mut);font-size:12px;margin-top:10px}
+.foot{color:var(--mut);font-size:13px;text-align:center;padding:0 0 40px}
+.foot a{font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="all">
+<header>
+  <div class="wrap top">
+    <div class="ava" id="ava"></div>
+    <div class="id"><b>Pranav Chhabra</b><span>Data Analyst · Agra, India · open to roles</span></div>
+    <span class="live"><i></i>Live portfolio</span>
+    <button id="theme" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="slicer" role="tablist" aria-label="Filter by project">
+    <button role="tab" data-v="all" aria-selected="true"><span class="dot"></span>Overview</button>
+    <button role="tab" data-v="stock" aria-selected="false"><span class="dot"></span>Stock Intelligence</button>
+    <button role="tab" data-v="student" aria-selected="false"><span class="dot"></span>Student Dashboard</button>
+    <button role="tab" data-v="capstone" aria-selected="false"><span class="dot"></span>Cyclistic Capstone</button>
+  </div>
+  <div class="crumb" id="crumb"></div>
+
+  <!-- KPI ROWS -->
+  <section class="kpis view kpi-all" aria-label="Headline numbers"></section>
+  <section class="kpis view kpi-stock" aria-label="Stock project numbers"></section>
+  <section class="kpis view kpi-student" aria-label="Student project numbers"></section>
+  <section class="kpis view kpi-capstone" aria-label="Capstone numbers"></section>
+
+  <div class="grid">
+    <!-- OVERVIEW -->
+    <div class="panel half view v-all">
+      <h3>Journey</h3><div class="sub">Certifications, internship and graduation</div>
+      <div class="tl" id="tl"></div>
+    </div>
+    <div class="panel half view v-all">
+      <h3>Tools across projects</h3><div class="sub">Where each skill was used</div>
+      <div class="mx" id="mx"></div>
+    </div>
+    <div class="panel view v-all">
+      <h3>About</h3>
+      <p>I'm a final-year B.Com (Corporate Accounting &amp; Law) student in Agra, graduating May 2027. I turn messy data into dashboards people can act on, with SQL, Python and Power BI. Pick a project above to drill in.</p>
+      <div class="links">
+        <a class="btn" href="mailto:pranavchhabra12@gmail.com">Email me</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/pranav-chhabra-analytics">LinkedIn</a>
+        <a class="btn alt" href="https://github.com/Pranavchhabra12">GitHub</a>
+      </div>
+    </div>
+
+    <!-- STOCK -->
+    <div class="panel view v-stock">
+      <h3>Stock Intelligence — my main project, and it's live</h3>
+      <div class="sub">A pipeline that pulls price, results and news for ~2,600 NSE/BSE companies into one place</div>
+      <div class="beats">
+        <div class="beat"><div class="q">What has happened to this company lately?</div><div class="a">Its price, results and news sit on different websites.</div></div>
+        <div class="beat"><div class="q">I brought them into one place.</div><div class="a">A Python pipeline collects all three every weekday at 4 pm, and AI rates the news.</div></div>
+        <div class="beat ans"><div class="q">Now one search answers it.</div><div class="a">The site covers ~2,600 companies; a Power BI report compares them.</div></div>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://stock-intelligence-three.vercel.app">Open the live site</a>
+        <a class="btn alt" href="https://github.com/Pranavchhabra12/stock-intelligence-platform">See the code</a>
+      </div>
+    </div>
+    <div class="panel half view v-stock">
+      <h3>Built in 8 phases</h3><div class="sub">Shipped and tested one module at a time</div>
+      <div id="phases"></div>
+    </div>
+    <div class="panel half view v-stock">
+      <h3>Problems I had to solve</h3><div class="sub">The reliability work behind it</div>
+      <dl class="qa">
+        <div><dt>What if a price source goes down?</dt><dd>It tries Upstox, then Yahoo Finance, then EODHD, and records which source each row came from.</dd></div>
+        <div><dt>What if the AI makes up a number?</dt><dd>Every summary point must cite pages in the report, or it's dropped.</dd></div>
+        <div><dt>What if a run fails halfway?</dt><dd>The other steps still finish, and re-running never creates duplicate rows.</dd></div>
+      </dl>
+    </div>
+    <div class="panel view v-stock">
+      <h3>The two front ends</h3><div class="sub">Website for one company, Power BI for comparing them</div>
+      <div class="shots">
+        <a href="https://stock-intelligence-three.vercel.app"><img class="shot" src="zoom-site.webp" alt="ICICI Bank page: price, 52-week range and 30 days of news tone"></a>
+        <img class="shot" src="zoom-bi.webp" alt="Power BI page on ICICI Bank: key numbers and a year of prices">
+      </div>
+      <p class="cap">Built with Python, FastAPI, PostgreSQL, Gemini, GitHub Actions, Next.js and Power BI. Educational project, not investment advice.</p>
+    </div>
+
+    <!-- STUDENT -->
+    <div class="panel view v-student">
+      <h3>Student Dashboard — real college results, in Power BI</h3>
+      <div class="sub">Python read 5,340 records out of result PDFs and modelled them in Power BI</div>
+      <div class="beats">
+        <div class="beat"><div class="q">Which semester needs the most help?</div><div class="a">The answer was locked inside result PDFs.</div></div>
+        <div class="beat"><div class="q">I read every record with Python.</div><div class="a">That gave me 5,340 records to model in Power BI.</div></div>
+        <div class="beat ans"><div class="q">Semester 1 needs support — only 82% passed.</div><div class="a">By semester 4 it was 97%, but in a smaller class.</div></div>
+      </div>
+      <div class="links"><a class="btn alt" href="https://github.com/Pranavchhabra12/student-performance-analytics-dashboard">See the code</a></div>
+    </div>
+    <div class="panel half view v-student">
+      <h3>Pass rate by semester</h3><div class="sub">Share of students who passed, semesters 1–4</div>
+      <div id="passrate"></div>
+    </div>
+    <div class="panel half view v-student">
+      <h3>The dashboard</h3><div class="sub">Power BI overview page</div>
+      <img class="shot" src="student.webp" alt="Power BI overview: 122 students, average SGPA 6.96, pass rate 87.7%, grade points by subject">
+      <p class="cap">Names and marks are hidden, and the college isn't named at its request.</p>
+    </div>
+
+    <!-- CAPSTONE -->
+    <div class="panel view v-capstone">
+      <h3>Cyclistic Bike-Share — my Google Data Analytics capstone</h3>
+      <div class="sub">5.4M rides cleaned in BigQuery and charted in Tableau to turn casual riders into members</div>
+      <div class="beats">
+        <div class="beat"><div class="q">How can casual riders become members?</div><div class="a">A bike-share company wanted more yearly members.</div></div>
+        <div class="beat"><div class="q">I compared 5.4 million rides.</div><div class="a">Cleaned a year in BigQuery, dropping rides under a minute or over a day.</div></div>
+        <div class="beat ans"><div class="q">Casual riders come out on Saturdays.</div><div class="a">They ride most on weekends and in summer, so I pitched offers built around both.</div></div>
+      </div>
+    </div>
+    <div class="panel half view v-capstone">
+      <h3>Rides by weekday</h3><div class="sub">Members vs casual riders, 2025</div>
+      <div class="lg"><span><i style="background:var(--cm)"></i>Members</span><span><i style="background:var(--ck)"></i>Casual</span></div>
+      <div id="weekday"></div>
+    </div>
+    <div class="panel half view v-capstone">
+      <h3>Rides by month</h3><div class="sub">Share of the peak month (August)</div>
+      <div id="months"></div>
+    </div>
+    <div class="panel view v-capstone">
+      <h3>The gap in one line</h3><div class="sub">Who rides, and for how long</div>
+      <div id="compare"></div>
+      <p class="cap">Bars redrawn from my Tableau charts. 2025 trip data, fictional company (Cyclistic).</p>
+    </div>
+  </div>
+
+  <p class="foot">One dashboard, built the way I'd build one at work. &nbsp;·&nbsp; <a href="mailto:pranavchhabra12@gmail.com">pranavchhabra12@gmail.com</a></p>
+</div>
+
+<script>
+/* ---------- data (all real) ---------- */
+const KPI={
+  all:[['3','end-to-end projects'],['5.4M+','rows analysed'],['2,600','companies tracked'],['180+','automated tests'],['3','data certs · 2026']],
+  stock:[['2,600','companies tracked'],['180+','automated tests'],['4 pm','weekday refresh'],['7','tools in the stack'],['LIVE','site + Power BI',1]],
+  student:[['5,340','records extracted'],['122','students'],['4','semesters'],['87.7%','overall pass rate'],['6.96','average SGPA']],
+  capstone:[['5.4M','rides analysed'],['3.48M','member rides'],['1.92M','casual rides',1],['1.6×','longer casual trips',1],['Google','DA capstone']]
+};
+const TL=[
+ ['Feb 2026','Deloitte Australia Data Analytics','Forage','cert'],
+ ['Mar 2026','Google Data Analytics Certificate','Coursera','cert'],
+ ['May–Aug 2026','Data Analyst Intern · Regem','internship','work'],
+ ['Jul 2026','Microsoft Power BI Data Analyst','Coursera','cert'],
+ ['2026','Built 3 end-to-end projects','portfolio','project'],
+ ['May 2027','B.Com graduation','degree','edu']
+];
+const MX=[['Python',[1,1,0]],['SQL',[1,0,1]],['PostgreSQL',[1,0,0]],['BigQuery',[0,0,1]],['Power BI',[1,1,0]],['DAX',[1,1,0]],['Tableau',[0,0,1]],['Excel',[0,1,0]],['FastAPI',[1,0,0]],['Gemini API',[1,0,0]]];
+const PHASES=['Database & company search','Prices, with backup sources','News, filings & annual reports','AI summaries & news tone','Scheduled & on-demand runs','Power BI dashboard','Website','Testing & launch'];
+const PASS=[82,90,89,97];
+const WD={lab:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],m:[500,550,550,575,525,450,375],k:[225,225,225,250,300,400,325]}; // thousands of rides
+const MO={lab:['J','F','M','A','M','J','J','A','S','O','N','D'],
+  m:[25.3,27.5,47.0,58.2,70.8,85.7,97.2,100,99.6,93.6,56.8,24.5],
+  k:[5.1,5.9,18.5,23.7,39.5,62.8,69.5,73.0,57.4,48.3,21.2,5.9]};
+
+/* ---------- helpers ---------- */
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const esc=s=>String(s);
+
+function kpis(){
+  for(const v in KPI){
+    const box=document.querySelector('.kpi-'+v);
+    box.innerHTML=KPI[v].map(([n,l,hot])=>{
+      const num=/^[\d.]+[MK%+×]*$|^[\d,]+$/.test(n)?`<span class="n" data-num>${n}</span>`:`<span class="n">${n}</span>`;
+      return `<div class="kpi${hot?' hot':''}">${num}<div class="l">${l}</div></div>`;
+    }).join('');
+  }
+}
+
+function timeline(){
+  document.getElementById('tl').innerHTML=TL.map(([w,what,tag])=>
+    `<div class="evt"><div class="when">${w}</div><div class="what">${what}<span class="tag">${tag}</span></div></div>`).join('');
+}
+
+function matrix(){
+  const cols=['Stock','Student','Cap.'];
+  let h=`<div class="row"><div class="t"></div>${cols.map(c=>`<div class="h">${c}</div>`).join('')}</div>`;
+  h+=MX.map(([t,u])=>`<div class="row"><div class="t">${t}</div>${u.map(x=>`<div class="cell${x?' on':''}"><title></title></div>`).join('')}</div>`).join('');
+  document.getElementById('mx').innerHTML=h;
+}
+
+function phases(){
+  document.getElementById('phases').innerHTML=PHASES.map((p,i)=>`<div class="phase"><i>${i+1}</i><span>${p}</span></div>`).join('');
+}
+
+/* grouped / single bar chart in SVG */
+function bars(id,{cats,series,unit,maxv,pct}){
+  const W=640,H=360,L=46,R=14,T=16,B=46,iw=W-L-R,ih=H-T-B;
+  const max=maxv||Math.max(...series.flatMap(s=>s.v))*1.15;
+  const gw=iw/cats.length, bw=Math.min(gw/(series.length+ .8), 44), pad=(gw-bw*series.length)/2;
+  let g='';
+  // gridlines + y labels
+  const steps=4;
+  for(let s=0;s<=steps;s++){const val=max*s/steps,y=T+ih-ih*s/steps;
+    g+=`<line class="grid-l" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${pct?Math.round(val)+'%':fmt(val)}</text>`;}
+  cats.forEach((c,i)=>{
+    const x0=L+i*gw;
+    series.forEach((s,j)=>{
+      const v=s.v[i],bh=ih*v/max,x=x0+pad+j*bw,y=T+ih-bh;
+      g+=`<rect class="bar" x="${x+1}" y="${y}" width="${bw-2}" height="${bh}" rx="4" fill="${s.color}"><title>${c} · ${s.name}: ${pct?v+'%':fmt(v*(unit==='k'?1000:1))}</title></rect>`;
+      if(series.length<=2||series.length===1)g+=`<text class="val" x="${x+bw/2}" y="${y-6}">${pct?v+'%':shortv(v)}</text>`;
+    });
+    g+=`<text class="axis b" x="${x0+gw/2}" y="${T+ih+22}" text-anchor="middle">${c}</text>`;
+  });
+  if(unit)g+=`<text class="axis" x="${L-8}" y="${T-4}" text-anchor="end">${unit==='k'?'000s':unit}</text>`;
+  document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${cats.join(', ')}">${g}</svg>`;
+}
+const fmt=v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'k':Math.round(v);
+const shortv=v=>v>=1000?(v/1000).toFixed(0)+'k':v;
+
+/* two-line chart */
+function lines(id,{cats,series}){
+  const W=640,H=340,L=40,R=58,T=16,B=36,iw=W-L-R,ih=H-T-B,max=100;
+  let g='';
+  for(let s=0;s<=4;s++){const y=T+ih-ih*s/4;g+=`<line class="grid-l" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="axis" x="${L-8}" y="${y+4}" text-anchor="end">${s*25}</text>`;}
+  cats.forEach((c,i)=>g+=`<text class="axis" x="${L+iw*i/(cats.length-1)}" y="${T+ih+22}" text-anchor="middle">${c}</text>`);
+  series.forEach(s=>{
+    const pts=s.v.map((v,i)=>[L+iw*i/(cats.length-1),T+ih-ih*v/max]);
+    g+=`<polyline fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    pts.forEach((p,i)=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${s.color}"><title>${cats[i]} · ${s.name}: ${s.v[i]}%</title></circle>`);
+    const last=pts[pts.length-1];
+    g+=`<text x="${last[0]+8}" y="${last[1]+4}" fill="${s.color}" font-weight="700" font-size="13">${s.name}</text>`;
+  });
+  document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rides by month, members and casual, as a share of the peak month">${g}</svg>`;
+}
+
+/* horizontal compare bars */
+function compare(id){
+  const rows=[['Rides in 2025','Members','3.48M',1,'Casual','1.92M',.552],
+              ['Average trip','Members','12.2 min',.613,'Casual','19.9 min',1]];
+  let h='';
+  rows.forEach(([t,n1,v1,f1,n2,v2,f2])=>{
+    h+=`<div style="margin:0 0 16px"><div style="font-weight:600;font-size:13px;margin-bottom:6px">${t}</div>
+      <div class="cbar"><span class="fill" style="width:${f1*100}%;background:var(--cm)"></span><b>${n1} · ${v1}</b></div>
+      <div class="cbar"><span class="fill" style="width:${f2*100}%;background:var(--ck)"></span><b>${n2} · ${v2}</b></div></div>`;
+  });
+  document.getElementById(id).innerHTML=h;
+}
+
+/* ---------- render ---------- */
+kpis();timeline();matrix();phases();
+bars('passrate',{cats:['Sem 1','Sem 2','Sem 3','Sem 4'],series:[{name:'Pass rate',color:'var(--cm)',v:PASS}],maxv:100,pct:true});
+bars('weekday',{cats:WD.lab,series:[{name:'Members',color:'var(--cm)',v:WD.m},{name:'Casual',color:'var(--ck)',v:WD.k}],unit:'k'});
+lines('months',{cats:MO.lab,series:[{name:'Members',color:'var(--cm)',v:MO.m},{name:'Casual',color:'var(--ck)',v:MO.k}]});
+compare('compare');
+
+/* ---------- slicer ---------- */
+const crumbTxt={all:'All projects · headline view',stock:'Overview › Stock Intelligence',student:'Overview › Student Dashboard',capstone:'Overview › Cyclistic Capstone'};
+const tabs=[...document.querySelectorAll('.slicer button')];
+function setView(v){
+  document.body.dataset.view=v;
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  document.getElementById('crumb').textContent=crumbTxt[v];
+  countUp();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+tabs.forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+/* count-up for the visible KPI numbers */
+function countUp(){
+  document.querySelectorAll('.kpis.view').forEach(sec=>{
+    if(getComputedStyle(sec).display==='none')return;
+    sec.querySelectorAll('[data-num]').forEach(n=>{
+      const raw=n.textContent,m=raw.match(/^([\d,.]+)(.*)$/);if(!m)return;
+      const target=parseFloat(m[1].replace(/,/g,'')),suf=m[2],dec=(m[1].split('.')[1]||'').length,grp=m[1].includes(',');
+      let t0=null;const dur=620;
+      const step=ts=>{t0=t0||ts;const p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3),val=target*e;
+        let s=dec?val.toFixed(dec):Math.round(val).toString();
+        if(grp)s=(+s).toLocaleString('en-US');
+        n.textContent=s+suf;if(p<1)requestAnimationFrame(step)};
+      requestAnimationFrame(step);
+    });
+  });
+}
+
+/* ---------- avatar + theme ---------- */
+const ava=document.getElementById('ava');
+const im=new Image();im.onload=()=>{ava.style.backgroundImage=`url(head.webp)`;ava.style.backgroundSize='135%';ava.style.backgroundPosition='50% 16%'};im.src='head.webp';
+const store=(()=>{try{return localStorage}catch(e){return{getItem(){},setItem(){}}}})();
+const root=document.documentElement,tb=document.getElementById('theme');
+function theme(d){root.dataset.theme=d?'dark':'light';tb.textContent=d?'☀️':'🌙';
+  // redraw charts that use theme color vars
+  bars('passrate',{cats:['Sem 1','Sem 2','Sem 3','Sem 4'],series:[{name:'Pass rate',color:'var(--cm)',v:PASS}],maxv:100,pct:true});
+  bars('weekday',{cats:WD.lab,series:[{name:'Members',color:'var(--cm)',v:WD.m},{name:'Casual',color:'var(--ck)',v:WD.k}],unit:'k'});
+  lines('months',{cats:MO.lab,series:[{name:'Members',color:'var(--cm)',v:MO.m},{name:'Casual',color:'var(--ck)',v:MO.k}]});
+}
+tb.onclick=()=>{const d=root.dataset.theme!=='dark';theme(d);try{store.setItem('dashlook',d?'dark':'light')}catch(e){}};
+theme(store.getItem('dashlook')==='dark');
+setView('all');
+</script>
+<style>
+.cbar{position:relative;height:38px;border-radius:9px;background:var(--chip);margin-top:6px;overflow:hidden;display:flex;align-items:center}
+.cbar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cbar b{position:relative;padding:0 12px;font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap}
+</style>
+</body>
+</html>
