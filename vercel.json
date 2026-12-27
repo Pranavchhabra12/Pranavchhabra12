@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/dark","destination":"/index.html"},{"source":"/light","destination":"/index.html"},{"source":"/v2","destination":"/v2.html"},{"source":"/next","destination":"/next.html"}]}
+{"rewrites":[{"source":"/dark","destination":"/index.html"},{"source":"/light","destination":"/index.html"},{"source":"/v2","destination":"/v2.html"},{"source":"/next","destination":"/index.html"}]}
