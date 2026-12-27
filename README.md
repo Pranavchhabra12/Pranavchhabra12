@@ -43,8 +43,8 @@
 
 <table>
   <tr>
-    <td><img alt="Pranav's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=Pranavchhabra12&show_icons=true&hide_border=true" /></td>
-    <td><img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pranavchhabra12&layout=compact&hide_border=true&langs_count=8" /></td>
+    <td><img alt="Pranav's GitHub stats" src="https://github-stats-extended.vercel.app/api?username=Pranavchhabra12&show_icons=true&hide_border=true&hide_rank=true&hide=stars,issues,contribs" /></td>
+    <td><img alt="Top languages" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Pranavchhabra12&layout=compact&hide_border=true&langs_count=8" /></td>
   </tr>
   <tr>
     <td colspan="2"><img alt="GitHub streak" src="https://streak-stats.demolab.com?user=Pranavchhabra12&hide_border=true" /></td>
