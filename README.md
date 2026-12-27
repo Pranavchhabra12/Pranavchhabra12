@@ -2,6 +2,6 @@
 
 Source of my portfolio. Plain HTML, CSS and JavaScript, no build step.
 
-- `index.html`: the page, its styles and charts
+- `index.html`: main design, at `/dark` and `/light`
+- `v2.html`, `v2.js`: second design, at `/v2`
 - `guy.js`: draws the character and the charts behind him
-- `/dark` and `/light` open the site in that theme
