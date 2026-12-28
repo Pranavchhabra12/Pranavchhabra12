@@ -1,12 +1,16 @@
 # Hey 👋 I'm Pranav
 
-**Data analyst** from Agra, India, finishing a B.Com in 2027. I turn raw data into dashboards and decisions with **SQL, Python and Power BI**, and I build the data pipelines and **AI tools** behind them. Interested in data analytics, generative AI and finance.
+**Data analyst** from Agra, India, working in **SQL, Python, Power BI and Excel**. I like taking messy data and turning it into dashboards people can actually use.
+
+### 🚪 [Walk through my 3D portfolio](https://pranavchhabra.pages.dev)
+
+It's a room where every object is a real project or skill. Tip out a jar of marbles to see student pass rates, spin the bike wheel to compare 5.4 million rides, or pick my résumé up off the table.
 
 ## 📌 Pinned Projects
 
 | Project | Description |
 |---|---|
-| [Stock Intelligence Platform](https://github.com/Pranavchhabra12/stock-intelligence-platform) · [live demo](https://stock-intelligence-three.vercel.app) | AI-assisted research site for ~2,600 NSE/BSE companies. A scheduled pipeline loads prices, results and news into PostgreSQL, Gemini rates news sentiment and summarises annual reports with page-cited answers, and a FastAPI backend (20 operations) feeds a Next.js site. Tested with 180+ pytest tests and CI. Companies can be added to a tracked list that feeds SQL analytics views for Power BI (dashboard in progress). |
+| [Stock Intelligence Platform](https://github.com/Pranavchhabra12/stock-intelligence-platform) · [live demo](https://stock-intelligence-three.vercel.app) | AI-assisted research site for ~2,600 NSE/BSE companies. A scheduled pipeline loads prices, results and news into PostgreSQL, Gemini rates news sentiment and summarises annual reports with page-cited answers, and a FastAPI backend (20 operations) feeds a Next.js site. Tested with 190+ pytest tests and CI. A Power BI report built on SQL analytics views compares the companies. |
 | [Student Performance Analytics Dashboard](https://github.com/Pranavchhabra12/student-performance-analytics-dashboard) | Python extracts 5,340 subject-level records for 122 students across 4 semesters from result PDFs. The Power BI model uses DAX measures for pass rate, SGPA trends and class rank, with overview and student drill-down pages. |
 | Cyclistic Bike-Share Analysis | Analysed 5.4M+ ride records in Google BigQuery and built Tableau dashboards for customer segments. Members ride about 2× more often, while casual riders take about 60% longer trips, which pointed to ways to convert casual riders into members. |
 
@@ -53,9 +57,10 @@
 
 ## 🤝 Let's Connect
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-1B2A6B?style=for-the-badge)](https://pranavchhabra.pages.dev)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pranav-chhabra-analytics)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:pranavchhabra12@gmail.com)
 
-I'm open to data analyst roles and internships.
+I'm finishing a B.Com in 2027 and open to data analyst roles and internships.
 
 ![Profile views](https://komarev.com/ghpvc/?username=Pranavchhabra12&style=flat-square&color=blue)
