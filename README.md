@@ -58,7 +58,7 @@ It's a room where every object is a real project or skill. Tip out a jar of marb
 ## 🤝 Let's Connect
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-1B2A6B?style=for-the-badge)](https://pranavchhabra.pages.dev)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pranav-chhabra-analytics)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pranavchhabra022)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:pranavchhabra12@gmail.com)
 
 I'm finishing a B.Com in 2027 and open to data analyst roles and internships.
