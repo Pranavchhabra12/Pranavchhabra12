@@ -1,0 +1,21 @@
+# Pranav Chhabra
+
+> Data analyst in Agra, India, working in SQL, Python, Power BI and Excel. Open to data analyst roles and internships, on site or remote.
+
+## Portfolio
+
+- [Portfolio](https://pranavchhabra.pages.dev/): Projects, internship, skills and certificates
+- [Résumé](https://pranavchhabra.pages.dev/Pranav-Chhabra-Resume.pdf): One-page résumé (PDF)
+
+## Projects
+
+- [Stock Intelligence](https://pranav-stock-intelligence.vercel.app): Research site covering search across about 2,600 NSE companies; those tracked in Power BI are collected every weekday, with AI-rated news
+- [Stock Intelligence code](https://github.com/Pranavchhabra12/stock-intelligence-platform): Python, FastAPI, PostgreSQL, Gemini, Next.js and Power BI
+- [Student results dashboard](https://github.com/Pranavchhabra12/student-performance-analytics-dashboard): 5,340 records for 122 students, read from PDFs with Python and modelled in Power BI
+- Cyclistic bike-share: Google Data Analytics capstone comparing 5.4 million rides in BigQuery and Tableau (fictional company)
+
+## Contact
+
+- Email: pranavchhabra12@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/pranav-chhabra-analytics)
+- [GitHub](https://github.com/Pranavchhabra12)
