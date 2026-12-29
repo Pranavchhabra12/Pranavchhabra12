@@ -5,6 +5,9 @@
 ## Portfolio
 
 - [Portfolio](https://pranavchhabra.pages.dev/): Projects, internship, skills and certificates
+- [Stock Intelligence](https://pranavchhabra.pages.dev/stocks), [Student Results Dashboard](https://pranavchhabra.pages.dev/students), [Bike-share Analysis](https://pranavchhabra.pages.dev/bike-share): What each project does and what it found
+- [Experience and skills](https://pranavchhabra.pages.dev/experience)
+- [Everything on one page](https://pranavchhabra.pages.dev/overview)
 - [Résumé](https://pranavchhabra.pages.dev/Pranav-Chhabra-Resume.pdf): One-page résumé (PDF)
 
 ## Projects
