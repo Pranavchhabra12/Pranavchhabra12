@@ -2,9 +2,11 @@
 
 **Data analyst** from Agra, India, working in **SQL, Python, Power BI and Excel**. I like taking messy data and turning it into dashboards people can actually use.
 
-### 🚪 [Walk through my 3D portfolio](https://pranavchhabra.pages.dev)
+### 🌐 [See my portfolio](https://pranavchhabra.pages.dev/)
 
-It's a room where every object is a real project or skill. Tip out a jar of marbles to see student pass rates, spin the bike wheel to compare 5.4 million rides, or pick my résumé up off the table.
+What each project does, how I built it and what it found, told with charts that build themselves as you move through: [Stock Intelligence](https://pranavchhabra.pages.dev/stocks), [Student Results Dashboard](https://pranavchhabra.pages.dev/students) and [Bike-share Analysis](https://pranavchhabra.pages.dev/bike-share).
+
+There's also a [3D studio](https://pranavchhabra.pages.dev/studio), a room where every object is a real project or skill. Tip out a jar of marbles to see student pass rates, spin the bike wheel to compare 5.4 million rides, or pick my résumé up off the table.
 
 ## 📌 Pinned Projects
 
