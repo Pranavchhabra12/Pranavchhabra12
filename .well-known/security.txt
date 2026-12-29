@@ -1,0 +1,4 @@
+Contact: mailto:pranavchhabra12@gmail.com
+Expires: 2027-12-29T00:00:00Z
+Preferred-Languages: en, hi
+Canonical: https://pranavchhabra.pages.dev/.well-known/security.txt

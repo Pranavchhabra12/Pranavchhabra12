@@ -1,0 +1,11 @@
+# Sent with every page by Cloudflare Pages.
+# The two sha256 values allow the inline scripts in classic.html and dash.html. If either script
+# changes, its hash must change too (the browser's console prints the new one).
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-B0HHovhFUGoEQVE8oMGBfesY13c0/L4dzmOJYmx/oRc=' 'sha256-K3WMNK8xnIJ8eesfltE7rPzJMn6+xlCLwaGaPR75gMc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=63072000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
